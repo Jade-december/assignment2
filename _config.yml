@@ -1,0 +1,15 @@
+title: 我的学习博客
+description: 记录学习心得，分享知识经验
+author: 陈玉瑶
+lang: zh-CN
+
+url: "https://jade-december.github.io"
+baseurl: "/assignment2"
+
+markdown: kramdown
+permalink: /:year/:month/:day/:title/
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
