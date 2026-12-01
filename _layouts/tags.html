@@ -2,32 +2,39 @@
 layout: default
 ---
 
-<section class="page-content">
-    <h1 class="page-title">{{ page.title }}</h1>
+{% assign all_tags = '' %}
+{% for post in site.posts %}{% for tag in post.tags %}{% assign all_tags = all_tags | append: tag | append: '|' %}{% endfor %}{% endfor %}
+{% assign tag_list = all_tags | split: '|' | uniq | sort %}
 
-    {% assign all_tags = '' %}
-    {% for post in site.posts %}{% for tag in post.tags %}{% assign all_tags = all_tags | append: tag | append: '|' %}{% endfor %}{% endfor %}
-    {% assign tag_list = all_tags | split: '|' | uniq | sort %}
+<div class="page-grid is-wide">
+    <div class="page-main">
+        <header class="cat-header">
+            <div class="cat-head">
+                <h1 class="cat-title">{{ page.title }}</h1>
+                <p class="cat-sub">写东西时随手打的记号。</p>
+            </div>
+        </header>
 
-    <div class="tags-cloud">
-        {% for tag in tag_list %}{% if tag != '' %}<a href="#{{ tag | url_encode }}">#{{ tag }}</a>{% endif %}{% endfor %}
+        <div class="tags-cloud">
+            {% for tag in tag_list %}{% if tag != '' %}<a href="#{{ tag }}">#{{ tag }}</a>{% endif %}{% endfor %}
+        </div>
+
+        {% for tag in tag_list %}
+        {% if tag != '' %}
+        <section class="sheet tag-section" id="{{ tag }}">
+            <h3>#{{ tag }}</h3>
+            <ul class="archive-list">
+                {% for post in site.posts %}
+                {% if post.tags contains tag %}
+                <li>
+                    <span class="date">{{ post.date | date: "%Y-%m-%d" }}</span>
+                    <a class="title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                </li>
+                {% endif %}
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+        {% endfor %}
     </div>
-
-    {% for tag in tag_list %}
-    {% if tag != '' %}
-    <div class="tag-section" id="{{ tag | url_encode }}">
-        <h3>#{{ tag }}</h3>
-        <ul class="archive-list">
-            {% for post in site.posts %}
-            {% if post.tags contains tag %}
-            <li>
-                <span class="date">{{ post.date | date: "%Y-%m-%d" }}</span>
-                <a class="title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-            </li>
-            {% endif %}
-            {% endfor %}
-        </ul>
-    </div>
-    {% endif %}
-    {% endfor %}
-</section>
+</div>

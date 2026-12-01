@@ -3,6 +3,9 @@ layout: post
 title: "用 Jekyll + GitHub Pages 搭建个人博客教程"
 description: "从零开始，手把手教你用 Jekyll 和 GitHub Pages 搭建一个属于自己的免费个人博客。"
 date: 2026-10-08
+section: work
+section_title: 工作学习
+section_url: /work/
 categories: [教程]
 tags: [Jekyll, GitHub Pages, 博客, 前端]
 ---

@@ -2,18 +2,24 @@
 layout: default
 ---
 
-<section class="page-content">
-    <h1 class="page-title">{{ page.title }}</h1>
-    {% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
-    {% for year in posts_by_year %}
-    <h2 class="archive-year">{{ year.name }} 年</h2>
-    <ul class="archive-list">
-        {% for post in year.items %}
-        <li>
-            <span class="date">{{ post.date | date: "%m-%d" }}</span>
-            <a class="title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        </li>
-        {% endfor %}
-    </ul>
-    {% endfor %}
-</section>
+<div class="page-grid is-wide">
+    <div class="page-main">
+        <header class="cat-header">
+            <div class="cat-head">
+                <h1 class="cat-title">{{ page.title }}</h1>
+                <p class="cat-sub">按时间倒序，一共 {{ site.posts.size }} 篇。</p>
+            </div>
+        </header>
+        <section class="sheet index-sheet">
+            <ul class="archive-list">
+                {% for post in site.posts %}
+                <li>
+                    <span class="date">{{ post.date | date: "%Y-%m-%d" }}</span>
+                    <a class="title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                    <span class="sec">{{ post.section_title }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+    </div>
+</div>

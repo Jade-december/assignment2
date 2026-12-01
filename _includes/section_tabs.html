@@ -1,0 +1,7 @@
+<nav class="chapter-tabs" aria-label="栏目切换">
+    <a href="{{ '/essays/' | relative_url }}"{% if page.section == 'essays' %} class="active"{% endif %}>随笔</a>
+    <a href="{{ '/songs/' | relative_url }}"{% if page.section == 'songs' %} class="active"{% endif %}>我喜欢的歌</a>
+    <a href="{{ '/work/' | relative_url }}"{% if page.section == 'work' %} class="active"{% endif %}>工作学习</a>
+    <a href="{{ '/other/' | relative_url }}"{% if page.section == 'other' %} class="active"{% endif %}>其他</a>
+    <a href="{{ '/archive/' | relative_url }}">归档</a>
+</nav>

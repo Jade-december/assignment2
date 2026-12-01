@@ -2,13 +2,17 @@
 layout: default
 ---
 
-<section class="about-section">
-    <div class="about-header">
-        <div class="about-avatar">👨‍🎓</div>
-        <h1 class="about-name">{{ site.author }}</h1>
-        <p class="about-bio">新媒体交互设计专业学生 | 热爱设计与技术</p>
+<div class="page-grid is-wide">
+    <div class="page-main">
+        <section class="sheet about-section">
+            <header class="about-header">
+                <p class="about-eyebrow">ABOUT ME</p>
+                <h1 class="about-name">{{ site.title }}</h1>
+                <p class="about-bio">网络与新媒体 · 智能传播</p>
+            </header>
+            <div class="about-content">
+                {{ content }}
+            </div>
+        </section>
     </div>
-    <div class="about-content">
-        {{ content }}
-    </div>
-</section>
+</div>

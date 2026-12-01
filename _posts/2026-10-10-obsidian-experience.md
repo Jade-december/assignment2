@@ -3,6 +3,9 @@ layout: post
 title: "Obsidian 初体验：我的知识管理工具选择"
 description: "为什么选择 Obsidian 作为个人知识管理工具，以及初步使用感受和配置心得。"
 date: 2026-10-10
+section: work
+section_title: 工作学习
+section_url: /work/
 categories: [工具推荐]
 tags: [Obsidian, 知识管理, 效率工具]
 ---

@@ -8,10 +8,24 @@
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
+    <div class="petal-scene" aria-hidden="true">
+        <span class="petal" style="left:8%;  --dur:13s; --delay:0s;   --size:16px; --sway:60px;"></span>
+        <span class="petal" style="left:22%; --dur:17s; --delay:-4s;  --size:12px; --sway:-80px;"></span>
+        <span class="petal" style="left:38%; --dur:15s; --delay:-9s;  --size:18px; --sway:50px;"></span>
+        <span class="petal" style="left:55%; --dur:19s; --delay:-2s;  --size:14px; --sway:-70px;"></span>
+        <span class="petal" style="left:70%; --dur:14s; --delay:-7s;  --size:17px; --sway:65px;"></span>
+        <span class="petal" style="left:86%; --dur:18s; --delay:-11s; --size:13px; --sway:-55px;"></span>
+        <span class="spark" style="left:15%; top:22%; --dur:4.2s; --delay:0s;"></span>
+        <span class="spark" style="left:33%; top:48%; --dur:5.6s; --delay:-2s;"></span>
+        <span class="spark" style="left:62%; top:16%; --dur:3.8s; --delay:-1s;"></span>
+        <span class="spark" style="left:78%; top:64%; --dur:6.1s; --delay:-3s;"></span>
+        <span class="spark" style="left:48%; top:78%; --dur:4.9s; --delay:-2.5s;"></span>
+    </div>
     {% include header.html %}
     <main class="container">
         {{ content }}
     </main>
     {% include footer.html %}
+    {% if page.section == 'songs' %}<script src="{{ '/assets/js/record-player.js' | relative_url }}"></script>{% endif %}
 </body>
 </html>

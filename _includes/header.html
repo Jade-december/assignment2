@@ -1,20 +1,27 @@
 <header class="site-header">
+    <img class="nav-endcap left" src="{{ '/assets/img/竖饰-粉缎带.png' | relative_url }}" alt="">
+    <img class="nav-endcap right" src="{{ '/assets/img/竖饰-粉缎带.png' | relative_url }}" alt="">
     <div class="container header-inner">
         <a class="site-brand" href="{{ '/' | relative_url }}">
-            <span class="brand-icon">📝</span>
+            <img class="brand-mark" src="{{ '/assets/img/皇冠.png' | relative_url }}" alt="">
             <span class="brand-text">{{ site.title }}</span>
         </a>
         <nav class="site-nav">
-            <button class="nav-toggle" aria-label="菜单">
-                <span></span>
-                <span></span>
-                <span></span>
+            <button class="nav-toggle" aria-label="菜单" aria-expanded="false">
+                <span></span><span></span><span></span>
             </button>
             <ul class="nav-links">
-                <li><a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>首页</a></li>
-                <li><a href="{{ '/archive/' | relative_url }}" {% if page.url == '/archive/' %}class="active"{% endif %}>归档</a></li>
-                <li><a href="{{ '/tags/' | relative_url }}" {% if page.url == '/tags/' %}class="active"{% endif %}>标签</a></li>
-                <li><a href="{{ '/about/' | relative_url }}" {% if page.url == '/about/' %}class="active"{% endif %}>关于</a></li>
+                <li><a href="{{ '/essays/' | relative_url }}" {% if page.url contains '/essays/' %}class="active"{% endif %}>
+                    <img class="nav-icon" src="{{ '/assets/img/苹果-随笔.png' | relative_url }}" alt="">随笔</a></li>
+                <li><a href="{{ '/songs/' | relative_url }}" {% if page.url contains '/songs/' %}class="active"{% endif %}>
+                    <img class="nav-icon" src="{{ '/assets/img/夜莺-喜欢的歌.png' | relative_url }}" alt="">我喜欢的歌</a></li>
+                <li><a href="{{ '/work/' | relative_url }}" {% if page.url contains '/work/' %}class="active"{% endif %}>
+                    <img class="nav-icon" src="{{ '/assets/img/纺锤-工作学习.png' | relative_url }}" alt="">工作学习</a></li>
+                <li><a href="{{ '/other/' | relative_url }}" {% if page.url contains '/other/' %}class="active"{% endif %}>
+                    <img class="nav-icon" src="{{ '/assets/img/方糖-其他.png' | relative_url }}" alt="">其他</a></li>
+                <li><a href="{{ '/gallery/' | relative_url }}" {% if page.url contains '/gallery/' %}class="active"{% endif %}>
+                    <img class="nav-icon" src="{{ '/assets/img/茶杯.png' | relative_url }}" alt="">图片</a></li>
+                <li><a href="{{ '/about/' | relative_url }}" {% if page.url contains '/about/' %}class="active"{% endif %}>关于</a></li>
             </ul>
         </nav>
     </div>

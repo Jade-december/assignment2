@@ -3,6 +3,9 @@ layout: post
 title: "AI 时代的设计师：工具是帮手，不是对手"
 description: "聊聊 AI 对设计行业的影响，以及设计师应该如何看待和使用 AI 工具。"
 date: 2026-10-05
+section: essays
+section_title: 随笔
+section_url: /essays/
 categories: [设计思考]
 tags: [AI, 设计, 思考]
 ---

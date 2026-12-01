@@ -1,0 +1,38 @@
+<div class="side-photo-wall" data-photo-wall aria-label="照片外显">
+    <button type="button" class="photo-card" style="--x:0%;  --y:8px;   --rot:-8deg; --z:2; --tone:#e8d9d6; --il:23.61%; --ir:23.53%; --it:21.04%; --ib:20.92%;">
+        <span class="photo-print"><img class="photo-lace" src="{{ '/assets/img/01-扇贝点纹蕾丝框.png' | relative_url }}" alt=""><span class="photo-placeholder"><b>PHOTO</b><em>01</em></span></span>
+    </button>
+    <button type="button" class="photo-card" style="--x:30%; --y:140px; --rot:6deg;  --z:4; --tone:#d9dfdd; --il:20.53%; --ir:20.45%; --it:16.92%; --ib:16.92%;">
+        <span class="photo-print"><img class="photo-lace" src="{{ '/assets/img/02-皇冠珍珠蕾丝框.png' | relative_url }}" alt=""><span class="photo-placeholder"><b>PHOTO</b><em>02</em></span></span>
+    </button>
+    <button type="button" class="photo-card" style="--x:4%;  --y:280px; --rot:5deg;  --z:3; --tone:#e2d7e6; --il:21.05%; --ir:20.83%; --it:19.35%; --ib:20.70%;">
+        <span class="photo-print"><img class="photo-lace" src="{{ '/assets/img/03-圆齿蝴蝶结蕾丝框.png' | relative_url }}" alt=""><span class="photo-placeholder"><b>PHOTO</b><em>03</em></span></span>
+    </button>
+    <button type="button" class="photo-card" style="--x:34%; --y:420px; --rot:-6deg; --z:5; --tone:#e8e0cd; --il:18.12%; --ir:18.20%; --it:14.33%; --ib:15.45%;">
+        <span class="photo-print"><img class="photo-lace" src="{{ '/assets/img/04-菱格涡旋蕾丝框.png' | relative_url }}" alt=""><span class="photo-placeholder"><b>PHOTO</b><em>04</em></span></span>
+    </button>
+    <button type="button" class="photo-card" style="--x:2%;  --y:560px; --rot:-4deg; --z:6; --tone:#dcdde6; --il:21.88%; --ir:21.73%; --it:22.56%; --ib:20.76%;">
+        <span class="photo-print"><img class="photo-lace" src="{{ '/assets/img/05-穿缎带蕾丝框.png' | relative_url }}" alt=""><span class="photo-placeholder"><b>PHOTO</b><em>05</em></span></span>
+    </button>
+    <button type="button" class="photo-card" style="--x:32%; --y:700px; --rot:7deg;  --z:7; --tone:#ead9cf; --il:21.35%; --ir:21.73%; --it:20.81%; --ib:20.08%;">
+        <span class="photo-print"><img class="photo-lace" src="{{ '/assets/img/06-菱格星网蕾丝框.png' | relative_url }}" alt=""><span class="photo-placeholder"><b>PHOTO</b><em>06</em></span></span>
+    </button>
+</div>
+
+<script>
+(function () {
+    var wall = document.querySelector('.side-photo-wall');
+    if (!wall) return;
+    var cards = Array.prototype.slice.call(wall.querySelectorAll('.photo-card'));
+    cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+            cards.forEach(function (other) {
+                if (other !== card) other.classList.remove('is-top');
+            });
+            card.classList.remove('is-top');
+            void card.offsetWidth;
+            card.classList.add('is-top');
+        });
+    });
+})();
+</script>

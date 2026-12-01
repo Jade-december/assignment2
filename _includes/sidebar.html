@@ -1,0 +1,47 @@
+<aside class="sidebar">
+    <div class="book-cover">
+        <img class="corner-lace tl" src="{{ '/assets/img/角花-左上.png' | relative_url }}" alt="">
+        <img class="corner-lace tr" src="{{ '/assets/img/角花-右上.png' | relative_url }}" alt="">
+        <img class="corner-lace bl" src="{{ '/assets/img/角花-左下.png' | relative_url }}" alt="">
+        <img class="corner-lace br" src="{{ '/assets/img/角花-右下.png' | relative_url }}" alt="">
+        <div class="cover-eyebrow">A LITTLE BOOK OF <span>JADEITE</span></div>
+
+        <div class="cover-title">Jadeite</div>
+
+        <div class="cover-portrait">
+            <div class="avatar-frame">
+                <img class="avatar-lace" src="{{ '/assets/img/圆形蕾丝环.png' | relative_url }}" alt="">
+                <div class="avatar-solid" aria-label="头像"></div>
+            </div>
+        </div>
+
+        <p class="cover-quote"><em>记录一些喜欢的、想到的、学到的。<br>慢慢生长，慢慢相遇。</em></p>
+
+        <div class="cover-rule"><span>◆</span></div>
+
+        <p class="cover-bio">网络与新媒体 · 智能传播</p>
+        <a class="cover-more" href="{{ '/about/' | relative_url }}">关于我 →</a>
+
+        <div class="cover-section">{{ site.time | date: "%Y" }} · 最近</div>
+        <ul class="cover-list">
+            {% for post in site.posts limit:5 %}
+            <li>
+                <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                <time>{{ post.date | date: "%m/%d" }}</time>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <div class="cover-section">标签</div>
+        <div class="cover-tags">
+            {% for tag in site.tags limit:8 %}
+            <a href="{{ '/tags/' | relative_url }}#{{ tag[0] }}">#{{ tag[0] }} <span>{{ tag[1].size }}</span></a>
+            {% endfor %}
+        </div>
+        <a class="cover-more" href="{{ '/tags/' | relative_url }}">全部标签 →</a>
+
+        <img class="cover-bow" src="{{ '/assets/img/蝴蝶结.png' | relative_url }}" alt="">
+    </div>
+
+    {% include side_photo_wall.html %}
+</aside>

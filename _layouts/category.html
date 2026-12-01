@@ -1,0 +1,23 @@
+---
+layout: default
+---
+
+{% assign list = site.posts | where: 'section', page.section %}
+<div class="chapter-page">
+    <header class="chapter-banner">
+        <img class="chapter-corner" src="{{ '/assets/img/角花-象牙蕾丝.png' | relative_url }}" alt="">
+        <img class="chapter-icon" src="{{ page.icon | relative_url }}" alt="">
+        <div class="chapter-heading">
+            <span class="chapter-en">{{ page.en }}</span>
+            <h1 class="chapter-title">{{ page.title }}</h1>
+            <p class="chapter-sub">{{ page.sub }}</p>
+        </div>
+        <span class="chapter-count">{{ list.size }} 篇</span>
+    </header>
+
+    {% include section_tabs.html %}
+
+    <section class="chapter-body sheet">
+        {% include post_list.html posts=list empty_text=page.empty %}
+    </section>
+</div>

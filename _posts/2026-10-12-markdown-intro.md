@@ -3,6 +3,9 @@ layout: post
 title: "Markdown 入门学习笔记"
 description: "学习 Markdown 的基础知识，掌握常用语法，提升写作效率和与 AI 沟通的效果。"
 date: 2026-10-12
+section: work
+section_title: 工作学习
+section_url: /work/
 categories: [学习笔记]
 tags: [Markdown, 写作, AI]
 ---

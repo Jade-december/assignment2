@@ -1,0 +1,25 @@
+{% if include.posts.size == 0 %}
+<p class="empty-note">{{ include.empty_text | default: '这里还空着，慢慢来。' }}</p>
+{% else %}
+{% for post in include.posts %}
+<article class="post-card">
+    {% if include.show_icon %}
+    <div class="post-icon">
+        {% if post.section == 'essays' %}<img src="{{ '/assets/img/苹果-随笔.png' | relative_url }}" alt="">
+        {% elsif post.section == 'songs' %}<img src="{{ '/assets/img/夜莺-喜欢的歌.png' | relative_url }}" alt="">
+        {% elsif post.section == 'work' %}<img src="{{ '/assets/img/纺锤-工作学习.png' | relative_url }}" alt="">
+        {% else %}<img src="{{ '/assets/img/方糖-其他.png' | relative_url }}" alt="">{% endif %}
+    </div>
+    {% endif %}
+    <div class="post-body">
+        <time class="post-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <h3 class="post-card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p class="post-excerpt">{{ post.description }}</p>
+        {% if post.tags.size > 0 %}
+        <div class="post-card-tags">{% for tag in post.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}</div>
+        {% endif %}
+        <a class="read-more" href="{{ post.url | relative_url }}">读下去 →</a>
+    </div>
+</article>
+{% endfor %}
+{% endif %}

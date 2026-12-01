@@ -1,0 +1,31 @@
+---
+layout: default
+---
+
+{% assign list = site.posts | where: 'section', page.section %}
+<div class="desk-page">
+    <header class="desk-head">
+        <img class="desk-icon" src="{{ page.icon | relative_url }}" alt="">
+        <div class="desk-heading">
+            <span class="desk-en">WORK &amp; STUDY</span>
+            <h1 class="desk-title">{{ page.title }}</h1>
+            <p class="desk-sub">{{ page.sub }}</p>
+        </div>
+        <span class="desk-count">{{ list.size }} 件</span>
+    </header>
+
+    <div class="desk-board">
+        {% for post in list %}
+        <article class="memo">
+            <div class="memo-pin" aria-hidden="true"></div>
+            <time class="memo-date">{{ post.date | date: "%Y.%m.%d" }}</time>
+            <h2 class="memo-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+            <p class="memo-text">{{ post.description }}</p>
+            <div class="memo-foot">
+                <span>{{ post.categories | join: ' · ' }}</span>
+                <a href="{{ post.url | relative_url }}">打开 →</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</div>

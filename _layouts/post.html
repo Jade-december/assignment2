@@ -2,22 +2,43 @@
 layout: default
 ---
 
-<article class="post">
-    <header class="post-header">
-        <h1 class="post-title">{{ page.title }}</h1>
-        <div class="post-meta">
-            <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y年%m月%d日" }}</time>
-            {% if page.categories %}<span class="post-categories"><span class="category-tag">{{ page.categories | join: '，' }}</span></span>{% endif %}
-            <span class="post-tags">{% for tag in page.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}</span>
-        </div>
-    </header>
-    <div class="post-content">
-        {{ content }}
+<div class="page-grid is-wide">
+    <div class="page-main">
+        <article class="post">
+            <a class="post-back" href="{{ page.section_url | relative_url }}">← 回到「{{ page.section_title }}」</a>
+
+            <div class="sheet post-sheet">
+                <header class="post-header">
+                    <h1 class="post-title">{{ page.title }}</h1>
+                    <div class="post-meta">
+                        <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y年%m月%d日" }}</time>
+                        {% if page.categories %}<span class="post-cat">{{ page.categories | join: ' / ' }}</span>{% endif %}
+                    </div>
+                </header>
+
+                <div class="post-content">
+                    {{ content }}
+                </div>
+
+                {% if page.tags.size > 0 %}
+                <div class="post-tags">
+                    {% for tag in page.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <nav class="post-nav">
+                {% if page.previous %}
+                <a class="prev" href="{{ page.previous.url | relative_url }}">
+                    <span>← 上一篇</span>{{ page.previous.title }}
+                </a>
+                {% else %}<span></span>{% endif %}
+                {% if page.next %}
+                <a class="next" href="{{ page.next.url | relative_url }}">
+                    <span>下一篇 →</span>{{ page.next.title }}
+                </a>
+                {% endif %}
+            </nav>
+        </article>
     </div>
-    <footer class="post-footer">
-        <nav class="post-nav">
-            {% if page.next %}<a class="prev" href="{{ page.next.url | relative_url }}">← {{ page.next.title }}</a>{% endif %}
-            {% if page.previous %}<a class="next" href="{{ page.previous.url | relative_url }}">{{ page.previous.title }} →</a>{% endif %}
-        </nav>
-    </footer>
-</article>
+</div>
