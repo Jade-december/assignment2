@@ -14,6 +14,7 @@ feeling: |-
   你的世界流转千年。
 feeling_long: true
 disc_color: "#FF4A9B"
+audio: /assets/audio/lotus-dakini.mp3
 date: 2026-11-30
 section: songs
 section_title: 我喜欢的歌

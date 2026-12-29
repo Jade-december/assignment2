@@ -33,7 +33,7 @@ layout: default
                             <a href="{{ post.url | relative_url }}">读全文 →</a>
                         </div>
                     </div>
-                    <div class="disc" data-song="{{ post.title }}" data-audio="{{ post.audio | default: '' }}"
+                    <div class="disc" data-song="{{ post.title }}" data-audio="{% if post.audio %}{{ post.audio | relative_url }}{% endif %}"
                          role="button" tabindex="0" aria-label="拖动唱片到唱机">
                         <div class="disc-grooves"></div>
                         <div class="disc-label">♫</div>
