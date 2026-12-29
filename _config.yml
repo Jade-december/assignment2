@@ -11,5 +11,12 @@ permalink: /:year/:month/:day/:title/
 
 exclude:
   - README.md
+  - Brief.md
+  - PRD.md
+  - Plan.md
+  - Design.md
+  - Skills.md
+  - Agent.md
+  - Handoff.md
   - Gemfile
   - Gemfile.lock
